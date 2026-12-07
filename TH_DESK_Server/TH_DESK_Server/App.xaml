@@ -4,6 +4,288 @@
              xmlns:local="clr-namespace:TH_DESK_Server"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+
+        <!-- ==================== SVG VECTOR ICON LIBRARY (24x24 ViewBox) ==================== -->
+        <Geometry x:Key="IconGlobe">M 12,2 A 10,10 0 1,0 12,22 A 10,10 0 1,0 12,2 Z M 2,12 H 22 M 12,2 A 15.3,15.3 0 0,1 16,12 A 15.3,15.3 0 0,1 12,22 A 15.3,15.3 0 0,1 8,12 A 15.3,15.3 0 0,1 12,2 Z</Geometry>
+        <Geometry x:Key="IconLanguages">M 5,8 L 11,14 M 4,14 L 10,8 L 12,5 M 2,5 H 14 M 7,2 H 8 M 22,22 L 17,12 L 12,22 M 14,18 H 20</Geometry>
+        <Geometry x:Key="IconServer">M 4,4 H 20 A 2,2 0 0,1 22,6 V 9 A 2,2 0 0,1 20,11 H 4 A 2,2 0 0,1 2,9 V 6 A 2,2 0 0,1 4,4 Z M 4,13 H 20 A 2,2 0 0,1 22,15 V 18 A 2,2 0 0,1 20,20 H 4 A 2,2 0 0,1 2,18 V 15 A 2,2 0 0,1 4,13 Z M 6,7.5 H 6.01 M 6,16.5 H 6.01</Geometry>
+        <Geometry x:Key="IconRadio">M 4.9,19.1 C 1,15.2 1,8.8 4.9,4.9 M 7.8,16.2 C 5.5,13.9 5.5,10.1 7.8,7.8 M 12,10 A 2,2 0 1,0 12,14 A 2,2 0 1,0 12,10 Z M 16.2,7.8 C 18.5,10.1 18.5,13.9 16.2,16.2 M 19.1,4.9 C 23,8.8 23,15.2 19.1,19.1</Geometry>
+        <Geometry x:Key="IconSettings">M 12.22,2 H 11.78 A 2,2 0 0,0 9.78,4 V 4.18 A 2,2 0 0,1 8.78,5.91 L 8.35,6.16 A 2,2 0 0,1 6.35,6.16 L 6.2,6.07 A 2,2 0 0,0 3.47,6.8 L 3.25,7.18 A 2,2 0 0,0 3.98,9.91 L 4.13,10 A 2,2 0 0,1 5.13,11.73 V 12.27 A 2,2 0 0,1 4.13,14 L 3.98,14.09 A 2,2 0 0,0 3.25,16.82 L 3.47,17.2 A 2,2 0 0,0 6.2,17.93 L 6.35,17.84 A 2,2 0 0,1 8.35,17.84 L 8.78,18.09 A 2,2 0 0,1 9.78,19.82 V 20 A 2,2 0 0,0 11.78,22 H 12.22 A 2,2 0 0,0 14.22,20 V 19.82 A 2,2 0 0,1 15.22,18.09 L 15.65,17.84 A 2,2 0 0,1 17.65,17.84 L 17.8,17.93 A 2,2 0 0,0 20.53,17.2 L 20.75,16.82 A 2,2 0 0,0 20.02,14.09 L 19.87,14 A 2,2 0 0,1 18.87,12.27 V 11.73 A 2,2 0 0,1 19.87,10 L 20.02,9.91 A 2,2 0 0,0 20.75,7.18 L 20.53,6.8 A 2,2 0 0,0 17.8,6.07 L 17.65,6.16 A 2,2 0 0,1 15.65,6.16 L 15.22,5.91 A 2,2 0 0,1 14.22,4.18 V 4 A 2,2 0 0,0 12.22,2 Z M 12,9 A 3,3 0 1,0 12,15 A 3,3 0 1,0 12,9 Z</Geometry>
+        <Geometry x:Key="IconInfo">M 12,2 A 10,10 0 1,0 12,22 A 10,10 0 1,0 12,2 Z M 12,16 V 12 M 12,8 H 12.01</Geometry>
+        <Geometry x:Key="IconExternalLink">M 15,3 H 21 V 9 M 10,14 L 21,3 M 18,13 V 19 A 2,2 0 0,1 16,21 H 5 A 2,2 0 0,1 3,19 V 8 A 2,2 0 0,1 5,6 H 11</Geometry>
+        <Geometry x:Key="IconMonitorCheck">M 4,4 H 20 A 2,2 0 0,1 22,6 V 15 A 2,2 0 0,1 20,17 H 4 A 2,2 0 0,1 2,15 V 6 A 2,2 0 0,1 4,4 Z M 8,21 H 16 M 12,17 V 21 M 9,10.5 L 11,12.5 L 15,8.5</Geometry>
+        <Geometry x:Key="IconActivity">M 22,12 H 18 L 15,21 L 9,3 L 6,12 H 2</Geometry>
+        <Geometry x:Key="IconZap">M 13,2 L 3,14 H 12 L 11,22 L 21,10 H 12 L 13,2 Z</Geometry>
+        <Geometry x:Key="IconBarChart">M 18,20 V 10 M 12,20 V 4 M 6,20 V 14 M 3,20 H 21</Geometry>
+        <Geometry x:Key="IconClock">M 12,2 A 10,10 0 1,0 12,22 A 10,10 0 1,0 12,2 Z M 12,6 V 12 L 16,14</Geometry>
+        <Geometry x:Key="IconPlay">M 6,4 L 20,12 L 6,20 Z</Geometry>
+        <Geometry x:Key="IconStop">M 5,5 H 19 V 19 H 5 Z</Geometry>
+        <Geometry x:Key="IconShieldCheck">M 12,2 L 4,5 V 11 C 4,16.55 7.4,21.74 12,23 C 16.6,21.74 20,16.55 20,11 V 5 L 12,2 Z M 9,12 L 11,14 L 15,10</Geometry>
+        <Geometry x:Key="IconCopy">M 10,8 H 20 A 2,2 0 0,1 22,10 V 20 A 2,2 0 0,1 20,22 H 10 A 2,2 0 0,1 8,20 V 10 A 2,2 0 0,1 10,8 Z M 4,16 A 2,2 0 0,1 2,14 V 4 A 2,2 0 0,1 4,2 H 14 A 2,2 0 0,1 16,4</Geometry>
+        <Geometry x:Key="IconLink">M 10,13 A 5,5 0 0,0 17.54,13.54 L 20.54,10.54 A 5,5 0 0,0 13.47,3.47 L 11.75,5.18 M 14,11 A 5,5 0 0,0 6.46,10.46 L 3.46,13.46 A 5,5 0 0,0 10.53,20.53 L 12.24,18.82</Geometry>
+        <Geometry x:Key="IconDownload">M 21,15 V 19 A 2,2 0 0,1 19,21 H 5 A 2,2 0 0,1 3,19 V 15 M 7,10 L 12,15 L 17,10 M 12,15 V 3</Geometry>
+        <Geometry x:Key="IconTrash">M 3,6 H 21 M 19,6 V 20 A 2,2 0 0,1 17,22 H 7 A 2,2 0 0,1 5,20 V 6 M 8,6 V 4 A 2,2 0 0,1 10,2 H 14 A 2,2 0 0,1 16,4 V 6 M 10,11 V 17 M 14,11 V 17</Geometry>
+        <Geometry x:Key="IconTerminal">M 4,17 L 10,11 L 4,5 M 12,19 H 20</Geometry>
+        <Geometry x:Key="IconFolder">M 20,20 A 2,2 0 0,0 22,18 V 8 A 2,2 0 0,0 20,6 H 12.1 A 2,2 0 0,1 10.4,5.1 L 9.6,3.9 A 2,2 0 0,0 7.9,3 H 4 A 2,2 0 0,0 2,5 V 18 A 2,2 0 0,0 4,20 Z</Geometry>
+        <Geometry x:Key="IconKey">M 7.5,11 A 5.5,5.5 0 1,0 7.5,22 A 5.5,5.5 0 1,0 7.5,11 Z M 11.4,12.6 L 21,3 M 18,6 L 21,9 M 15,9 L 17.5,11.5</Geometry>
+        <Geometry x:Key="IconCode">M 16,18 L 22,12 L 16,6 M 8,6 L 2,12 L 8,18</Geometry>
+        <Geometry x:Key="IconGitBranch">M 6,3 V 15 M 18,3 A 3,3 0 1,0 18,9 A 3,3 0 1,0 18,3 Z M 6,15 A 3,3 0 1,0 6,21 A 3,3 0 1,0 6,15 Z M 18,9 C 18,14 14,18 9,18</Geometry>
+        <Geometry x:Key="IconFileText">M 14,2 H 6 A 2,2 0 0,0 4,4 V 20 A 2,2 0 0,0 6,22 H 18 A 2,2 0 0,0 20,20 V 8 Z M 14,2 V 8 H 20 M 16,13 H 8 M 16,17 H 8 M 10,9 H 8</Geometry>
+        <Geometry x:Key="IconMinimize">M 5,12 H 19</Geometry>
+        <Geometry x:Key="IconClose">M 6,6 L 18,18 M 18,6 L 6,18</Geometry>
+        <Geometry x:Key="IconCheck">M 4,12.5 L 9.5,18 L 20,6.5</Geometry>
+        <Geometry x:Key="IconRefresh">M 21,12 A 9,9 0 0,0 6,5.3 L 3,8 M 3,3 V 8 H 8 M 3,12 A 9,9 0 0,0 18,18.7 L 21,16 M 21,21 V 16 H 16</Geometry>
+
+        <!-- ==================== SVG ICON CONTROL STYLE ==================== -->
+        <Style TargetType="{x:Type local:SvgIcon}">
+            <Setter Property="Width" Value="{Binding IconSize, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="Height" Value="{Binding IconSize, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type local:SvgIcon}">
+                        <Viewbox Stretch="Uniform">
+                            <Grid Width="24" Height="24" Background="Transparent">
+                                <Path x:Name="PART_Path"
+                                      Data="{TemplateBinding Data}"
+                                      Stroke="{TemplateBinding Foreground}"
+                                      StrokeThickness="{TemplateBinding StrokeWidth}"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Fill="Transparent"/>
+                            </Grid>
+                        </Viewbox>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFilled" Value="True">
+                                <Setter TargetName="PART_Path" Property="Fill" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <Setter TargetName="PART_Path" Property="Stroke" Value="Transparent"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ==================== SHARED DARK UI STYLES ==================== -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.74"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PillButtonStyle" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.72"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="Background" Value="Transparent"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="border" Property="Background" Value="#182032"/>
+                                <Setter Property="Foreground" Value="#E2E8F0"/>
+                            </MultiTrigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TitleBarButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1E2638"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TitleBarCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource TitleBarButtonStyle}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#3B1A22"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#EF4444"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="box"
+                                    Width="18" Height="18"
+                                    CornerRadius="5"
+                                    Background="#0C0F17"
+                                    BorderBrush="#334155"
+                                    BorderThickness="1.5"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center">
+                                <local:SvgIcon x:Name="checkIcon"
+                                               Data="{StaticResource IconCheck}"
+                                               IconSize="12"
+                                               StrokeWidth="2.8"
+                                               Foreground="White"
+                                               Visibility="Collapsed"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="box" Property="Background" Value="#0071FF"/>
+                                <Setter TargetName="box" Property="BorderBrush" Value="#0071FF"/>
+                                <Setter TargetName="checkIcon" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#0C0F17"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#38BDF8"/>
+            <Setter Property="SelectionBrush" Value="#0071FF"/>
+            <Setter Property="BorderBrush" Value="#2A344B"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          VerticalAlignment="Stretch"
+                                          HorizontalAlignment="Stretch"
+                                          Focusable="False"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
     </Application.Resources>
 </Application>
